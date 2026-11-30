@@ -1,0 +1,29 @@
+//Digit DP (Counting Numbers with Specific Digit Criteria)
+#include <iostream>
+#include <vector>
+#include <string>
+#include <cstring>
+
+using namespace std;
+
+int dp[20][180][2];
+
+int solveDigitDP(int idx, int sum, bool tight, const string& num) {
+    if (idx == num.length()) return sum;
+    if (dp[idx][sum][tight] != -1) return dp[idx][sum][tight];
+
+    int limit = tight ? (num[idx] - '0') : 9;
+    int ans = 0;
+
+    for (int digit = 0; digit <= limit; digit++) {
+        ans += solveDigitDP(idx + 1, sum + digit, tight && (digit == limit), num);
+    }
+    return dp[idx][sum][tight] = ans;
+}
+
+int main() {
+    string num = "123";
+    memset(dp, -1, sizeof(dp));
+    cout << "Accumulated Digit Sum: " << solveDigitDP(0, 0, true, num) << endl;
+    return 0;
+}
